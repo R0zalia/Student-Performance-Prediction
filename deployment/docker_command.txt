@@ -1,0 +1,19 @@
+# Docker Build Command
+
+docker build -t student-performance .
+
+# Docker Tag Command
+
+docker tag student-performance:latest 163742041878.dkr.ecr.us-east-1.amazonaws.com/student-performance-app
+
+# AWS ECR Login
+
+aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 163742041878.dkr.ecr.us-east-1.amazonaws.com
+
+# Docker Push Command
+
+docker push 163742041878.dkr.ecr.us-east-1.amazonaws.com/student-performance-app
+
+# Run Docker Container Locally
+
+docker run -p 8501:8501 student-performance
